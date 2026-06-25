@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: plugg-atlas-map
+    # Pull the prebuilt image compiled by GitHub Actions
+    image: ghcr.io/emmycodes234/plugg-atlas-map:latest
+    plan: free # Zero cost plan
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: ATLAS_TILE_SOURCE
+        value: s3://plugg-map-tiles/nigeria.pmtiles
+      - key: AWS_ACCESS_KEY_ID
+        value: 22cc60d9ca0f40b4a30c970a16070c96
+      - key: AWS_SECRET_ACCESS_KEY
+        value: e493be1df51d2b35f1761fd1aa8c91ccde1b9a08a1000622e813c685755a4369
+      - key: AWS_ENDPOINT_URL
+        value: https://b83fdd07e777252ddb5640d0e8e5c668.r2.cloudflarestorage.com
+      - key: RUST_LOG
+        value: info
