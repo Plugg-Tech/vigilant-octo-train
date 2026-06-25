@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect, useRef } from "react";
-import { View, StyleSheet, ScrollView, SafeAreaView, Platform, RefreshControl, Pressable, Dimensions, Image, Alert } from "react-native";
+import { View, StyleSheet, ScrollView, SafeAreaView, Platform, RefreshControl, Pressable, Dimensions, Image, Alert, ActivityIndicator } from "react-native";
 import { useQuery, useMutation, useConvexAuth } from "convex/react";
 import { useRouter } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
@@ -106,7 +106,7 @@ function ExploreProCard({ pro, onPress }: { pro: any; onPress: (id: string) => v
 
 export default function HomeScreen() {
   const router = useRouter();
-  const { location, saveLocation } = useLocation();
+  const { location, loading: locationLoading, saveLocation } = useLocation();
   const { isAuthenticated } = useConvexAuth();
   const currentUser = useQuery(api.users.getCurrentUser);
   const updateLocation = useMutation(api.users.updateLocation);
@@ -133,7 +133,7 @@ export default function HomeScreen() {
   const topPros = React.useMemo(() => {
     if (!feedPros) return undefined;
     return feedPros.filter(pro => {
-      const rating = pro.details?.rating ?? pro.rating ?? 0;
+      const rating = (pro as any).details?.rating ?? (pro as any).rating ?? 0;
       if (minRating && rating < minRating) return false;
       return true;
     });
@@ -165,6 +165,14 @@ export default function HomeScreen() {
     await new Promise((r) => setTimeout(r, 800));
     setRefreshing(false);
   }, []);
+
+  if (currentUser === undefined || (!currentUser?.suburb && locationLoading)) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: colors.surface }}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
 
   if (!hasLocation) {
     return (
@@ -209,7 +217,7 @@ export default function HomeScreen() {
           
           <View style={styles.headerRight}>
             <Pressable 
-              style={[styles.filterBtn, (maxDistance || minRating) && { backgroundColor: colors.primary }]} 
+              style={[styles.filterBtn, (maxDistance || minRating) ? { backgroundColor: colors.primary } : undefined]} 
               onPress={() => setFilterVisible(true)}
             >
               <Text variant="labelMedium" style={{ fontWeight: "bold", marginRight: 4, color: (maxDistance || minRating) ? colors.onPrimary : colors.surface }}>

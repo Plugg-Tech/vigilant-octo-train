@@ -227,4 +227,11 @@ const styles = StyleSheet.create({
   actions: { flexDirection: "row", gap: spacing.md, marginTop: spacing.md },
   actionBtn: { flex: 1 },
   empty: { padding: spacing.xxl, alignItems: "center", justifyContent: "center", marginTop: 40 },
+  cardHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: spacing.sm },
+  categoryBadge: { backgroundColor: colors.primaryContainer, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: 8 },
+  statusBadge: { paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: 8 },
+  desc: { marginBottom: spacing.sm },
+  infoRow: { flexDirection: "row", alignItems: "center", marginTop: spacing.xs },
+  footerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: spacing.sm },
+  escrowBadge: { flexDirection: "row", alignItems: "center", marginTop: spacing.xs },
 });

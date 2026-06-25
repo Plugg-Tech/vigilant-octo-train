@@ -49,6 +49,8 @@ export default function TrackingScreen() {
         proCoordinate.setValue({
           latitude: proLocation.latitude,
           longitude: proLocation.longitude,
+          latitudeDelta: 0,
+          longitudeDelta: 0,
         });
       } else {
         proCoordinate.timing({

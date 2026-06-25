@@ -20,7 +20,7 @@ export default function Index() {
   if (isAuthenticated) {
     if (currentUser === null) {
       return <Redirect href="/(auth)/role-select" />;
-    } else if (currentUser.role === "pro") {
+    } else if (currentUser?.role === "pro") {
       return <Redirect href="/(pro)/dashboard" />;
     } else {
       return <Redirect href="/(client)" />;

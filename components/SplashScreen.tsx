@@ -33,7 +33,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
     landscapeOpacity.value = withDelay(200, withTiming(1, { duration: 600 }));
     landscapeTranslateY.value = withDelay(
       200,
-      withSpring(0, { damping: 15, stiffness: 70 })
+      withTiming(0, { duration: 800, easing: Easing.out(Easing.cubic) })
     );
 
     // 3. Trigger onFinish after total duration (2.5 seconds)

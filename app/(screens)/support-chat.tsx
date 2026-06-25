@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet, ScrollView, Pressable, TextInput, KeyboardAvoidingView, Platform, Keyboard } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, TextInput, KeyboardAvoidingView, Platform, Keyboard, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -70,7 +70,12 @@ export default function SupportChatScreen() {
 
       <SafeAreaView edges={["bottom"]} style={styles.inputArea}>
         <View style={styles.inputContainer}>
-          <Pressable style={styles.attachBtn}>
+          <Pressable 
+            style={styles.attachBtn}
+            onPress={() => {
+              Alert.alert("Attachment", "Attachments are disabled in the support chat demo.");
+            }}
+          >
             <MaterialIcons name="add" size={24} color={colors.onSurfaceVariant} />
           </Pressable>
           <TextInput 

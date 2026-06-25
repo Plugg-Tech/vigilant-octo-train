@@ -27,6 +27,9 @@ RUN apt-get update && apt-get install -y \
 # Copy the compiled release binary from builder
 COPY --from=builder /app/target/release/atlas-server /usr/local/bin/atlas-server
 
+# Create target/release path and symlink the binary to support overridden start commands (like ./target/release/atlas-server)
+RUN mkdir -p target/release && ln -s /usr/local/bin/atlas-server target/release/atlas-server
+
 EXPOSE 3001
 ENV PORT=3001
 CMD ["atlas-server"]

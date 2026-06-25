@@ -183,7 +183,7 @@ export default function DashboardScreen() {
                 <View style={styles.activityIcon}>
                   <MaterialIcons name="payment" size={24} color={colors.primary} />
                 </View>
-                <View style={styles.activityInfo}>
+                <View style={styles.activityDetails}>
                   <Text variant="titleMedium" style={{ fontWeight: "bold" }}>{order.categoryName}</Text>
                   <Text variant="bodyMedium" color="textSecondary">
                     {order.client?.fullName || "Client"} • {new Date(order.updatedAt).toLocaleDateString()}

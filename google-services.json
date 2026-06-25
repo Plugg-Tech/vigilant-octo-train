@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "500052693663",
+    "project_id": "u-pair-6tak3f",
+    "storage_bucket": "u-pair-6tak3f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:500052693663:android:bc217424b6113bcf",
+        "android_client_info": {
+          "package_name": "com.pluggmobile.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBE_ZZ0WYmetJBqCyrDQ9mTYgNOPbmGYMY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "status": 1
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -25,6 +25,8 @@ Notifications.setNotificationHandler({
     shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
   }),
 });
 
@@ -128,7 +130,12 @@ export default function UnifiedOrderScreen() {
   useEffect(() => {
     if (isActive && proLocation?.latitude && proLocation?.longitude) {
       if ((proCoordinate as any).latitude === 0) {
-        proCoordinate.setValue({ latitude: proLocation.latitude, longitude: proLocation.longitude });
+        proCoordinate.setValue({
+          latitude: proLocation.latitude,
+          longitude: proLocation.longitude,
+          latitudeDelta: 0,
+          longitudeDelta: 0,
+        });
       } else {
         proCoordinate.timing({
           latitude: proLocation.latitude, longitude: proLocation.longitude,
@@ -197,7 +204,7 @@ export default function UnifiedOrderScreen() {
           text: "In-App Call (Free)", 
           onPress: () => router.push({
             pathname: "/(screens)/call/[id]",
-            params: { id: targetProfile?._id || "unknown", name: targetProfile?.fullName || "User", avatar: targetProfile?.avatarUrl || "" }
+            params: { id: targetProfile?._id || "unknown", name: targetProfile?.fullName || "User", avatar: (targetProfile as any)?.avatarUrl || "" }
           })
         },
         { 
